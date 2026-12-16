@@ -85,6 +85,7 @@ TR45_INDICATORS IndicatorsTR4Table [ MAX_INDICATORS ] =
     {   FALSE,  0x02,   0x02,   0x00,   0x0c,   TRUE,   1,  "Indicator 2", },
     {   FALSE,  0x02,   0x02,   0x00,   0x1f,   TRUE,   1,  "Indicator 3", },
     {   FALSE,  0x02,   0x02,   0x00,   0xbd,   TRUE,   1,  "Indicator 4", },
+    {   FALSE,  0x02,   0x02,   0x47,   0xbd,   TRUE,   1,  "Dropping", },
     {   FALSE,  0x02,   0x02,   0x00,   0xdd,   TRUE,   1,  "Indicator 5", },
 
     {   FALSE,  0x0d,   0x0d,   0x00,   0x6c,   TRUE,   1,  "Swimming", },
@@ -94,7 +95,9 @@ TR45_INDICATORS IndicatorsTR4Table [ MAX_INDICATORS ] =
     {   FALSE,  0x12,   0x00,   0x00,   0x02,   TRUE,   1,  "Flare", },
 
     {   FALSE,  0x10,   0x00,   0x51,   0x51,   TRUE,   1,  "Crawling", },
+
     {   FALSE,  0x21,   0x21,   0x00,   0x6e,   TRUE,   1,  "In Water", },
+
     {   FALSE,  0x47,   0x47,   0x47,   0xde,   TRUE,   1,  "Kneeling", },
     {   FALSE,  0x57,   0x57,   0x47,   0x1f,   TRUE,   1,  "Indicator 10", },
 
@@ -1779,7 +1782,7 @@ void *CTR4SaveGame::GetIndicatorAddress (int index)
     for ( int iBuffer = minOffset; iBuffer <= maxOffset; iBuffer++ )
     {
         //  Compare with Indicators
-        for ( int indice = 0; indice < IndicatorsTR4TableCount;  indice++ )
+        for ( int indice = 0; indice < IndicatorsTR4TableCount; indice++ )
         {
             if ( IndicatorsTR4Table [ indice ].bEnd )
             {

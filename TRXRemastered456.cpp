@@ -186,7 +186,7 @@ CTRXRemastered456::CTRXRemastered456() : CTRXPropertyPage456(CTRXRemastered456::
     }
 
     //
-    LoadLocation ( LocationPathname, PROFILE_TRX2_LOC_COUNT, PROFILE_TRX2_LOCATION );
+    LoadLocation ( LocationPathname, PROFILE_TRX2_LOC_COUNT, PROFILE_TRX2_LOCATION, false );
 
     //
     m_bRoomCreated  = false;
@@ -210,7 +210,7 @@ CTRXRemastered456::~CTRXRemastered456()
         delete pGame;
     }
 
-    SaveLocation ( LocationPathname, PROFILE_TRX2_LOC_COUNT, PROFILE_TRX2_LOCATION );
+    SaveLocation ( LocationPathname, PROFILE_TRX2_LOC_COUNT, PROFILE_TRX2_LOCATION, false );
 }
 
 //
@@ -542,7 +542,7 @@ void CTRXRemastered456::OnBnClickedLoad()
          *  Write Profile String.
          */
         //
-        BOOL bAdded = AddLocation ( LocationPathname, szFilename, 1 );
+        BOOL bAdded = AddLocation ( LocationPathname, szFilename, 1, NULL );
         bAdded      = AddComboString ( &m_Combo, szFilename );
     }
 
@@ -4416,7 +4416,7 @@ void CTRXRemastered456::DoDropFiles(const char *pFilename)
     DisplayList ( pFilename );
 
     //
-    BOOL bAdded = AddLocation ( LocationPathname, pFilename, 1 );
+    BOOL bAdded = AddLocation ( LocationPathname, pFilename, 1, NULL );
     bAdded      = AddComboString ( &m_Combo, pFilename );
 }
 

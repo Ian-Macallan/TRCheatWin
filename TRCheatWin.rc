@@ -117,7 +117,7 @@ EXSTYLE WS_EX_ACCEPTFILES
 CAPTION "TR 1-5 Info"
 FONT 8, "MS Sans Serif", 0, 0, 0x1
 BEGIN
-    COMBOBOX        IDC_DIRECTORY,7,7,405,99,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_DIRECTORY,7,7,405,99,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     CONTROL         "X",IDC_REMOVE,"Button",BS_OWNERDRAW | WS_TABSTOP,420,7,17,14
     CONTROL         "Refresh",IDC_REFRESH,"Button",BS_OWNERDRAW | WS_TABSTOP,442,7,32,14
     CONTROL         "Load",IDC_LOAD,"Button",BS_OWNERDRAW | WS_TABSTOP,480,7,32,14
@@ -543,7 +543,7 @@ BEGIN
     CONTROL         "",IDC_NITEM_28_SPIN,"msctls_updown32",UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS,350,273,11,14
     CONTROL         "0",IDC_ZERO,"Button",BS_OWNERDRAW | WS_TABSTOP,440,287,16,14
     CONTROL         "1",IDC_ONE,"Button",BS_OWNERDRAW | WS_TABSTOP,462,287,16,14
-    CONTROL         "4",IDC_FOUR,"Button",BS_OWNERDRAW | WS_TABSTOP,484,287,16,14
+    CONTROL         "A",IDC_FOUR,"Button",BS_OWNERDRAW | WS_TABSTOP,484,287,16,14
     CONTROL         "Item 29",IDC_ITEM_29,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,405,7,79,10
     EDITTEXT        IDC_NITEM_29,405,22,38,12,ES_AUTOHSCROLL
     CONTROL         "",IDC_NITEM_29_SPIN,"msctls_updown32",UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS,448,21,11,14
@@ -819,7 +819,7 @@ BEGIN
 END
 
 IDD_ITEMS_TRR456 DIALOGEX 0, 0, 520, 330
-STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "TRR 4-5 Items"
 FONT 8, "MS Sans Serif", 0, 0, 0x0
 BEGIN
@@ -913,7 +913,7 @@ BEGIN
     EDITTEXT        IDC_STATUS,7,307,505,12,ES_AUTOHSCROLL | ES_READONLY | NOT WS_TABSTOP
     CONTROL         "0",IDC_ZERO,"Button",BS_OWNERDRAW | WS_TABSTOP,409,265,16,14
     CONTROL         "1",IDC_ONE,"Button",BS_OWNERDRAW | WS_TABSTOP,431,265,16,14
-    CONTROL         "4",IDC_FOUR,"Button",BS_OWNERDRAW | WS_TABSTOP,453,265,16,14
+    CONTROL         "A",IDC_FOUR,"Button",BS_OWNERDRAW | WS_TABSTOP,453,265,16,14
     CONTROL         "OK",IDOK,"Button",BS_OWNERDRAW | WS_TABSTOP,462,289,50,14
     CONTROL         "Cancel",IDCANCEL,"Button",BS_OWNERDRAW | WS_TABSTOP,406,289,50,14
 END
@@ -987,8 +987,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 4,7,05,019
- PRODUCTVERSION 4,7,05,019
+ FILEVERSION 4,7,06,002
+ PRODUCTVERSION 4,7,06,002
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x29L
@@ -1006,15 +1006,15 @@ BEGIN
             VALUE "Comments", "mailto:ian.macallan@gmail.com\0"
             VALUE "CompanyName", "Macallan (c)\0"
             VALUE "FileDescription", "TRCheatWin - (MSVC)\0"
-            VALUE "FileVersion", "4.7.05.019\0"
+            VALUE "FileVersion", "4.7.06.002\0"
             VALUE "InternalName", "https://www.macallan.org/\0"
-            VALUE "LegalCopyright", "Copyright (C) Sun Aug 23 12:50, 2026\0"
+            VALUE "LegalCopyright", "Copyright (C) Wed Dec 16 09:29, 2026\0"
             VALUE "LegalTrademarks", "Author: Ian Macallan\0"
             VALUE "OriginalFilename", ORIGINAL_FILENAME
-            VALUE "PrivateBuild", "1276\0"
+            VALUE "PrivateBuild", "1278\0"
             VALUE "ProductName", PRODUCT_NAME
-            VALUE "ProductVersion", "4.7.05.019\0"
-            VALUE "SpecialBuild", "1276\0"
+            VALUE "ProductVersion", "4.7.06.002\0"
+            VALUE "SpecialBuild", "1278\0"
         END
     END
     BLOCK "VarFileInfo"

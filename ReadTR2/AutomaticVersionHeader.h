@@ -5,7 +5,7 @@
 //
 //	(c) 2003 - 2026 Macallan - mailto:ian.macallan@gmail.com
 //
-//	Generated : 23/08/2026 12:50:34
+//	Generated : 16/12/2026 09:29:35
 //
 //===========================================================================================
 //
@@ -57,22 +57,22 @@
 #endif
 
 #ifdef UNICODE
-#define PROGRAM_DATE    L"Sun Aug 23 12:50"
-#define PROGRAM_DATE_F  L"Sun Aug 23 12:50 2026"
+#define PROGRAM_DATE    L"Wed Dec 16 09:29"
+#define PROGRAM_DATE_F  L"Wed Dec 16 09:29 2026"
 #define PROGRAM_YEAR    L"2026"
-#define PROGRAM_TIME    L"2026/08/23 12:50:34"
+#define PROGRAM_TIME    L"2026/12/16 09:29:35"
 #else
-#define PROGRAM_DATE    "Sun Aug 23 12:50"
-#define PROGRAM_DATE_F  "Sun Aug 23 12:50 2026"
+#define PROGRAM_DATE    "Wed Dec 16 09:29"
+#define PROGRAM_DATE_F  "Wed Dec 16 09:29 2026"
 #define PROGRAM_YEAR    "2026"
-#define PROGRAM_TIME    "2026/08/23 12:50:34"
+#define PROGRAM_TIME    "2026/12/16 09:29:35"
 #endif
 
 #ifdef UNICODE
-#define PROGRAM_VERSION L"4.7.05.019"
-#define PROGRAM_INSTALL L"4.7.05019"
-#define PROGRAM_VER_NUM 40705019
-#define PROGRAM_BUILD   L"865"
+#define PROGRAM_VERSION L"4.7.06.002"
+#define PROGRAM_INSTALL L"4.7.06002"
+#define PROGRAM_VER_NUM 40706002
+#define PROGRAM_BUILD   L"867"
 #define PROGRAM_TITLE   L"Read TR2"
 #ifdef _WIN64
 #define PROGRAM_TITLE_P L"Read TR2 (x64 Unicode)"
@@ -80,10 +80,10 @@
 #define PROGRAM_TITLE_P L"Read TR2 (x86 Unicode)"
 #endif
 #else
-#define PROGRAM_VERSION "4.7.05.019"
-#define PROGRAM_INSTALL "4.7.05019"
-#define PROGRAM_VER_NUM 40705019
-#define PROGRAM_BUILD   "865"
+#define PROGRAM_VERSION "4.7.06.002"
+#define PROGRAM_INSTALL "4.7.06002"
+#define PROGRAM_VER_NUM 40706002
+#define PROGRAM_BUILD   "867"
 #define PROGRAM_TITLE   "Read TR2"
 #ifdef _WIN64
 #define PROGRAM_TITLE_P "Read TR2 (x64 MBCS)"

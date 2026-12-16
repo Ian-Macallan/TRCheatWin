@@ -113,7 +113,7 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 //
 /////////////////////////////////////////////////////////////////////////////
-BOOL CTRXPropertyPageBase::AddLocation ( STRUCTLOCATION *pTable, const char *pLocation, int indicator )
+BOOL CTRXPropertyPageBase::AddLocation ( STRUCTLOCATION *pTable, const char *pLocation, int indicator, const char *pDate )
 {
     if ( pTable == NULL )
     {
@@ -125,19 +125,38 @@ BOOL CTRXPropertyPageBase::AddLocation ( STRUCTLOCATION *pTable, const char *pLo
         return FALSE;
     }
 
+    char dateBuffer[64] = "";
+    if ( pDate == NULL || strlen(pDate) == 0 )
+    {
+        time_t timeNow = time(NULL); 
+        struct tm tmDate;
+        localtime_s(&tmDate, &timeNow);  // Local Time
+
+        strftime(dateBuffer, sizeof(dateBuffer), "%Y.%m.%d.%H.%M.%S", &tmDate); // Format
+    }
+    else
+    {
+        strcpy_s ( dateBuffer, sizeof(dateBuffer), pDate );
+    }
+
     for ( int i = 0; i < LEN_LOCATION; i++ )
     {
         //  Already Here
         if ( _stricmp ( pTable [ i ].szPathname, pLocation ) == 0 )
         {
+            if ( pDate != NULL )
+            {
+                strcpy_s ( pTable [ i ].szDate, sizeof(pTable [ i ].szDate), pDate );
+            }
             return FALSE;
         }
 
         //  Empty Slot
         if ( strlen(pTable [ i ].szPathname) == 0 )
         {
-            strcpy_s ( pTable [ i ].szPathname, MAX_PATH, pLocation );
+            strcpy_s ( pTable [ i ].szPathname, sizeof(pTable [ i ].szPathname), pLocation );
             pTable [ i ].indicator  = indicator;
+            strcpy_s ( pTable [ i ].szDate, sizeof(pTable [ i ].szDate), dateBuffer );
             return TRUE;
         }
     }
@@ -148,8 +167,9 @@ BOOL CTRXPropertyPageBase::AddLocation ( STRUCTLOCATION *pTable, const char *pLo
         //  Remove an Old One
         if ( pTable [ i ].indicator == 0 )
         {
-            strcpy_s ( pTable [ i ].szPathname, MAX_PATH, pLocation );
+            strcpy_s ( pTable [ i ].szPathname, sizeof(pTable [ i ].szPathname), pLocation );
             pTable [ i ].indicator  = indicator + 1;
+            strcpy_s ( pTable [ i ].szDate, sizeof(pTable [ i ].szDate), dateBuffer );
             return TRUE;
         }
     }
@@ -158,13 +178,15 @@ BOOL CTRXPropertyPageBase::AddLocation ( STRUCTLOCATION *pTable, const char *pLo
     int lastQuarter = ( 3 * LEN_LOCATION ) / 4;
     for ( int i = lastQuarter; i < LEN_LOCATION; i++ )
     {
-        strcpy_s ( pTable [ i ].szPathname, MAX_PATH, "" );
+        strcpy_s ( pTable [ i ].szPathname, sizeof(pTable [ i ].szPathname), "" );
         pTable [ i ].indicator  = 0;
+        strcpy_s ( pTable [ i ].szDate, sizeof(pTable [ i ].szDate), dateBuffer );
     }
 
     //  Add at End
-    strcpy_s ( pTable [ lastQuarter ].szPathname, MAX_PATH, pLocation );
+    strcpy_s ( pTable [ lastQuarter ].szPathname, sizeof(pTable [ lastQuarter ].szPathname), pLocation );
     pTable [ lastQuarter ].indicator  = indicator;
+    strcpy_s ( pTable [ lastQuarter ].szDate, sizeof(pTable [ lastQuarter ].szDate), dateBuffer );
 
     //
     return TRUE;
@@ -206,7 +228,7 @@ BOOL CTRXPropertyPageBase::RemoveLocation ( STRUCTLOCATION *pTable, const char *
 /////////////////////////////////////////////////////////////////////////////
 //
 /////////////////////////////////////////////////////////////////////////////
-BOOL CTRXPropertyPageBase::AddComboString ( CComboBox *pCombo, const char *pText )
+BOOL CTRXPropertyPageBase::AddComboString ( CComboBox *pCombo, const char *pText, bool bTop )
 {
     static char szText [ MAX_PATH ];
     if ( pCombo != NULL )
@@ -225,7 +247,14 @@ BOOL CTRXPropertyPageBase::AddComboString ( CComboBox *pCombo, const char *pText
     }
 
     //
-    pCombo->AddString ( pText );
+    if ( bTop )
+    {
+        pCombo->InsertString ( 0, pText );
+    }
+    else
+    {
+        pCombo->AddString ( pText );
+    }
     return TRUE;
 }
 
@@ -310,21 +339,36 @@ int CTRXPropertyPageBase::CountLocation ( STRUCTLOCATION *pTable )
 /////////////////////////////////////////////////////////////////////////////
 //
 /////////////////////////////////////////////////////////////////////////////
-void CTRXPropertyPageBase::LoadLocation ( STRUCTLOCATION *pTable, const char *pCountKey, const char *pKeyFormat )
+void CTRXPropertyPageBase::LoadLocation ( STRUCTLOCATION *pTable, const char *pCountKey, const char *pKeyFormat, bool bDate )
 {
-    char szKeyname [ 64 ];
-    sprintf_s ( szKeyname, sizeof(szKeyname), pCountKey );
-    int iCount = theApp.GetProfileInt( PROFILE_SETTING, szKeyname, 0 );
+    char szKeynameLast [ 64 ] = "";
+    char szKeynameDate [ 64 ] = "";
+
+    sprintf_s ( szKeynameLast, sizeof(szKeynameLast), pCountKey );
+    int iCount = theApp.GetProfileInt( PROFILE_SETTING, szKeynameLast, 0 );
 
     for ( int i = 0; i < LEN_LOCATION && i < iCount; i++ )
     {
-        char szTemp [ MAX_PATH ];
-        sprintf_s ( szKeyname, sizeof(szKeyname), pKeyFormat, i );
-        CString location  = theApp.GetProfileString( PROFILE_SETTING, szKeyname, "" );
-        strcpy_s  ( szTemp, sizeof(szTemp), location );
+        char szTemp [ MAX_PATH ] = "";
+        char szDate [ 64 ] = "";
+
+        sprintf_s ( szKeynameLast, sizeof(szKeynameLast), pKeyFormat, i );
+
+        strcpy_s ( szKeynameDate, sizeof(szKeynameDate), szKeynameLast );
+        strcat_s ( szKeynameDate, sizeof(szKeynameDate), " Date" );
+
+        CString strLocation  = theApp.GetProfileString( PROFILE_SETTING, szKeynameLast, "" );
+        strcpy_s  ( szTemp, sizeof(szTemp), strLocation );
+
+        if ( bDate )
+        {
+            CString strDate  = theApp.GetProfileString( PROFILE_SETTING, szKeynameDate, "" );
+            strcpy_s  ( szDate, sizeof(szDate), strDate );
+        }
+
         if ( strlen(szTemp) > 0 )
         {
-            AddLocation ( pTable, szTemp, 0 );
+            AddLocation ( pTable, szTemp, 0, szDate );
         }
     }
 }
@@ -333,9 +377,10 @@ void CTRXPropertyPageBase::LoadLocation ( STRUCTLOCATION *pTable, const char *pC
 /////////////////////////////////////////////////////////////////////////////
 //
 /////////////////////////////////////////////////////////////////////////////
-void CTRXPropertyPageBase::SaveLocation ( STRUCTLOCATION *pTable, const char *pCountKey, const char *pKeyFormat )
+void CTRXPropertyPageBase::SaveLocation ( STRUCTLOCATION *pTable, const char *pCountKey, const char *pKeyFormat, bool bDate )
 {
-    char szKeyname [ 64 ];
+    char szKeynameLast [ 64 ] = "";
+    char szKeynameDate [ 64 ] = "";
 
     //
     int iCount = 0;
@@ -343,20 +388,33 @@ void CTRXPropertyPageBase::SaveLocation ( STRUCTLOCATION *pTable, const char *pC
     {
         if ( strlen(pTable [ i ].szPathname) > 0 )
         {
-            sprintf_s ( szKeyname, sizeof(szKeyname), pKeyFormat, iCount );
-            theApp.WriteProfileString( PROFILE_SETTING, szKeyname, pTable [ i ].szPathname );
+            sprintf_s ( szKeynameLast, sizeof(szKeynameLast), pKeyFormat, iCount );
+            strcpy_s ( szKeynameDate, sizeof(szKeynameDate), szKeynameLast );
+            strcat_s ( szKeynameDate, sizeof(szKeynameDate), " Date" );
+
+            theApp.WriteProfileString( PROFILE_SETTING, szKeynameLast, pTable [ i ].szPathname );
+            if ( bDate )
+            {
+                theApp.WriteProfileString( PROFILE_SETTING, szKeynameDate, pTable [ i ].szDate );
+            }
             iCount++;
         }
         else
         {
             //  Delete Key
-            sprintf_s ( szKeyname, sizeof(szKeyname), pKeyFormat, iCount );
-            theApp.WriteProfileString( PROFILE_SETTING, szKeyname, NULL );
+            sprintf_s ( szKeynameLast, sizeof(szKeynameLast), pKeyFormat, iCount );
+            strcpy_s ( szKeynameDate, sizeof(szKeynameDate), szKeynameLast );
+            strcat_s ( szKeynameDate, sizeof(szKeynameDate), " Date" );
+            theApp.WriteProfileString( PROFILE_SETTING, szKeynameLast, NULL );
+            if ( bDate )
+            {
+                theApp.WriteProfileString( PROFILE_SETTING, szKeynameDate, NULL );
+            }
         }
     }
 
-    sprintf_s ( szKeyname, sizeof(szKeyname), pCountKey );
-    theApp.WriteProfileInt( PROFILE_SETTING, szKeyname, iCount );
+    sprintf_s ( szKeynameLast, sizeof(szKeynameLast), pCountKey );
+    theApp.WriteProfileInt( PROFILE_SETTING, szKeynameLast, iCount );
 }
 
 //

@@ -811,7 +811,7 @@ void CTRXItemsTRR456::OnBnClickedFour()
 #ifdef _DEBUG
 #define SET_DLG_ITEM_FOUR(n)    SET_DLG_ITEM_VAL(n,++count)
 #else
-#define SET_DLG_ITEM_FOUR(n)    SET_DLG_ITEM_VAL(n,4)
+#define SET_DLG_ITEM_FOUR(n)    SET_DLG_ITEM_VAL(n,255)
 #endif
 
     int iVersion = EnableForVersion ();

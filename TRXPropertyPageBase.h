@@ -21,6 +21,7 @@ typedef struct  structLocation
 {
     char    szPathname [ MAX_PATH ];
     int     indicator;
+    char    szDate [ 64 ];
 } STRUCTLOCATION;
 
 #define LEN_LOCATION    256
@@ -58,14 +59,14 @@ class CTRXPropertyPageBase : public CPropertyPage
         CTRXMenuBase            *m_pContextMenu;
 
     public :
-        static BOOL AddLocation ( STRUCTLOCATION *pTable, const char *pLocation, int indicator );
+        static BOOL AddLocation ( STRUCTLOCATION *pTable, const char *pLocation, int indicator, const char *pDate );
         static BOOL RemoveLocation ( STRUCTLOCATION *pTable, const char *pLocation );
         static int CountLocation ( STRUCTLOCATION *pTable );
 
-        static BOOL AddComboString ( CComboBox *pCombo, const char *pText );
+        static BOOL AddComboString ( CComboBox *pCombo, const char *pText, bool bTop = false );
 
-        static void LoadLocation ( STRUCTLOCATION *pTable, const char *pCountKey, const char *pKeyFormat );
-        static void SaveLocation ( STRUCTLOCATION *pTable, const char *pCountKey, const char *pKeyFormat );
+        static void LoadLocation ( STRUCTLOCATION *pTable, const char *pCountKey, const char *pKeyFormat, bool bDate );
+        static void SaveLocation ( STRUCTLOCATION *pTable, const char *pCountKey, const char *pKeyFormat, bool bDate );
 
         BOOL RemoveFromCombo ( CComboBox *pCombo, const char *pString );
         BOOL RemoveFromCombo ( CComboBox *pCombo, int sel );

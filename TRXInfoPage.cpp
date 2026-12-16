@@ -41,6 +41,13 @@ static char THIS_FILE[] = __FILE__;
 
 //
 /////////////////////////////////////////////////////////////////////////////
+//  0 Sort by name
+//  1 Sort by Date
+/////////////////////////////////////////////////////////////////////////////
+static int SortOrder = 0;
+
+//
+/////////////////////////////////////////////////////////////////////////////
 //
 /////////////////////////////////////////////////////////////////////////////
 static const char *MessageTitle = "Tombraider Standard Editions";
@@ -147,7 +154,7 @@ static int CALLBACK SortFunc(LPARAM lParam1, LPARAM lParam2, LPARAM lParamSort)
 /////////////////////////////////////////////////////////////////////////////
 //
 /////////////////////////////////////////////////////////////////////////////
-static int SortLocation(const void *pVoid1, const void *pVoid2)
+static int SortLocationByName(const void *pVoid1, const void *pVoid2)
 {
     STRUCTLOCATION  *pData1 = (STRUCTLOCATION*)pVoid1;
     STRUCTLOCATION  *pData2 = (STRUCTLOCATION*)pVoid2;
@@ -171,6 +178,43 @@ static int SortLocation(const void *pVoid1, const void *pVoid2)
         }
 
         iResult = _stricmp(pData1->szPathname, pData2->szPathname );
+    }
+    else
+    {
+        return iResult;
+    }
+
+    return iResult;
+}
+
+//
+/////////////////////////////////////////////////////////////////////////////
+//  Sort By Date descending
+/////////////////////////////////////////////////////////////////////////////
+static int SortLocationByDate(const void *pVoid1, const void *pVoid2)
+{
+    STRUCTLOCATION  *pData1 = (STRUCTLOCATION*)pVoid1;
+    STRUCTLOCATION  *pData2 = (STRUCTLOCATION*)pVoid2;
+
+    int iResult = 0;
+    if ( pData1 != NULL && pData2 != NULL )
+    {
+        if ( strlen(pData1->szDate) == 0 && strlen(pData2->szDate) == 0 )
+        {
+            return 0;
+        }
+
+        if ( strlen(pData1->szDate) == 0 && strlen(pData2->szDate) > 0 )
+        {
+            return -1;
+        }
+
+        if ( strlen(pData1->szDate) > 0 && strlen(pData2->szDate) == 0 )
+        {
+            return +1;
+        }
+
+        iResult = -1 * _stricmp(pData1->szDate, pData2->szDate );
     }
     else
     {
@@ -449,21 +493,21 @@ CTRXInfoPage::CTRXInfoPage() : CTRXPropertyPage(CTRXInfoPage::IDD)
 
     //
     //
-    LoadLocation ( LocationPathname, "Last Location Count", "Last Location %02d" );
+    LoadLocation ( LocationPathname, "Last Location Count", "Last Location %02d", true );
 
     //
-    LoadLocation ( CustomPathnames1, "Last Custom TR1 Count", "Last Custom TR1 %02d" );
-    LoadLocation ( CustomPathnames2, "Last Custom TR2 Count", "Last Custom TR2 %02d" );
-    LoadLocation ( CustomPathnames3, "Last Custom TR3 Count", "Last Custom TR3 %02d" );
-    LoadLocation ( CustomPathnames4, "Last Custom TR4 Count", "Last Custom TR4 %02d" );
-    LoadLocation ( CustomPathnames5, "Last Custom TR5 Count", "Last Custom TR5 %02d" );
+    LoadLocation ( CustomPathnames1, "Last Custom TR1 Count", "Last Custom TR1 %02d", false );
+    LoadLocation ( CustomPathnames2, "Last Custom TR2 Count", "Last Custom TR2 %02d", false );
+    LoadLocation ( CustomPathnames3, "Last Custom TR3 Count", "Last Custom TR3 %02d", false );
+    LoadLocation ( CustomPathnames4, "Last Custom TR4 Count", "Last Custom TR4 %02d", false );
+    LoadLocation ( CustomPathnames5, "Last Custom TR5 Count", "Last Custom TR5 %02d", false );
 
     //
-    qsort ( CustomPathnames1, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
-    qsort ( CustomPathnames2, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
-    qsort ( CustomPathnames3, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
-    qsort ( CustomPathnames4, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
-    qsort ( CustomPathnames5, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
+    qsort ( CustomPathnames1, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
+    qsort ( CustomPathnames2, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
+    qsort ( CustomPathnames3, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
+    qsort ( CustomPathnames4, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
+    qsort ( CustomPathnames5, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
 
     //
     SetGUIModified ( FALSE );
@@ -479,21 +523,23 @@ CTRXInfoPage::~CTRXInfoPage()
 
 #define DELETE_OBJECT(o) if ( o != NULL ) { delete o; o = NULL; }
 
-    SaveLocation ( LocationPathname, "Last Location Count", "Last Location %02d" );
+    //  Sort by Date Desc then Save Location
+    qsort ( LocationPathname, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByDate );
+    SaveLocation ( LocationPathname, "Last Location Count", "Last Location %02d", true );
 
     //
-    qsort ( CustomPathnames1, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
-    qsort ( CustomPathnames2, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
-    qsort ( CustomPathnames3, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
-    qsort ( CustomPathnames4, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
-    qsort ( CustomPathnames5, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
+    qsort ( CustomPathnames1, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
+    qsort ( CustomPathnames2, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
+    qsort ( CustomPathnames3, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
+    qsort ( CustomPathnames4, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
+    qsort ( CustomPathnames5, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
 
     //
-    SaveLocation ( CustomPathnames1, "Last Custom TR1 Count", "Last Custom TR1 %02d" );
-    SaveLocation ( CustomPathnames2, "Last Custom TR2 Count", "Last Custom TR2 %02d" );
-    SaveLocation ( CustomPathnames3, "Last Custom TR3 Count", "Last Custom TR3 %02d" );
-    SaveLocation ( CustomPathnames4, "Last Custom TR4 Count", "Last Custom TR4 %02d" );
-    SaveLocation ( CustomPathnames5, "Last Custom TR5 Count", "Last Custom TR5 %02d" );
+    SaveLocation ( CustomPathnames1, "Last Custom TR1 Count", "Last Custom TR1 %02d", false );
+    SaveLocation ( CustomPathnames2, "Last Custom TR2 Count", "Last Custom TR2 %02d", false );
+    SaveLocation ( CustomPathnames3, "Last Custom TR3 Count", "Last Custom TR3 %02d", false );
+    SaveLocation ( CustomPathnames4, "Last Custom TR4 Count", "Last Custom TR4 %02d", false );
+    SaveLocation ( CustomPathnames5, "Last Custom TR5 Count", "Last Custom TR5 %02d", false );
 
     //
     CTRSaveGame *pGame = CTRSaveGame::I(FALSE);
@@ -1878,9 +1924,16 @@ void CTRXInfoPage::FillListCtrl(const char *pDirectory)
     //
     m_SetManualList = false;
 
+    char dateBuffer[64] = "";
+    time_t timeNow = time(NULL); 
+    struct tm tmDate;
+    localtime_s(&tmDate, &timeNow);  // Local Time
+
+    strftime(dateBuffer, sizeof(dateBuffer), "%Y.%m.%d.%H.%M.%S", &tmDate); // Format
+
     //
-    BOOL bAdded = AddLocation ( LocationPathname, pDirectory, 1 );
-    bAdded      = AddComboString ( &m_Combo, pDirectory );
+    BOOL bAdded = AddLocation ( LocationPathname, pDirectory, 1, dateBuffer );
+    bAdded      = AddComboString ( &m_Combo, pDirectory, true );
 
     //
     SetComboSelection ( pDirectory );
@@ -2215,7 +2268,6 @@ void CTRXInfoPage::SortItems ( int col )
     m_ListCtrl.SortItems(SortFunc, pdwData );
 
     m_SetManualList = true;
-
 }
 
 //
@@ -3132,9 +3184,9 @@ void CTRXInfoPage::OnBnClickedAddCustom()
         BOOL bExtracted = ExtractData ( NULL, 99, szPathname, "Custom", trMode, "TRC_", AddToCustomArea );
         if ( bExtracted )
         {
-            BOOL bAdded = AddLocation ( pTable, szPathname, 1 );
+            BOOL bAdded = AddLocation ( pTable, szPathname, 1, NULL );
             bAdded      = AddComboString ( &m_Custom_Combo,  szPathname );
-            qsort ( pTable, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
+            qsort ( pTable, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
         }
         else
         {
@@ -3202,12 +3254,12 @@ void CTRXInfoPage::OnBnClickedAddCustom()
                         strcat_s ( szDataFile, sizeof(szDataFile), typeName );
                     }
 
-                    BOOL bAdded = AddLocation ( pTable, szDataFile, 1 );
+                    BOOL bAdded = AddLocation ( pTable, szDataFile, 1, NULL );
                     bAdded      = AddComboString ( &m_Custom_Combo,  szDataFile );
                 }
             } 
 
-            qsort ( pTable, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
+            qsort ( pTable, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
         }
 
         //
@@ -3446,7 +3498,7 @@ BOOL CTRXInfoPage::ExtractAfterScript ( int tombraider, TR_MODE trMode, STRUCTLO
             bExtracted = ExtractData ( NULL, 99, szTRPathname, "Custom", trMode, "TRC_", AddToCustomArea );
             if ( bExtracted )
             {
-                BOOL bAdded = AddLocation ( pTable, szTRPathname, 1 );
+                BOOL bAdded = AddLocation ( pTable, szTRPathname, 1, NULL );
                 bAdded      = AddComboString ( &m_Custom_Combo,  szTRPathname );
 
                 //
@@ -3670,12 +3722,12 @@ void CTRXInfoPage::SearchUsableMap ( bool bManualChange )
                     strcat_s ( szDataFile, sizeof(szDataFile), typeName );
                 }
 
-                BOOL bAdded = AddLocation ( pTable, szDataFile, 1 );
+                BOOL bAdded = AddLocation ( pTable, szDataFile, 1, NULL );
                 bAdded      = AddComboString ( &m_Custom_Combo,  szDataFile );
             }
         } 
 
-        qsort ( pTable, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
+        qsort ( pTable, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
     }
 
     //
@@ -3706,8 +3758,17 @@ void CTRXInfoPage::OnBnClickedSeeCustom()
 /////////////////////////////////////////////////////////////////////////////
 void CTRXInfoPage::OnBnClickedSort()
 {
-    //  Sort
-    qsort ( LocationPathname, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocation );
+    //  Sort By Location
+    if ( SortOrder == 0 )
+    {
+        qsort ( LocationPathname, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByName );
+        SortOrder = 1;
+    }
+    else
+    {
+        qsort ( LocationPathname, LEN_LOCATION, sizeof ( STRUCTLOCATION ), SortLocationByDate );
+        SortOrder = 0;
+    }
 
     //
     //  Refill Combo

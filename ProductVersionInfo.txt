@@ -1,4 +1,4 @@
-4.7.5.19
+4.7.6.2
 TRCheatWin
-TRCheatWin (x86) : Sun Aug 23 12:50 4.7.5.19
-TRCheatWin (x64) : Sun Aug 23 12:50 4.7.5.19
+TRCheatWin (x86) : Wed Dec 16 09:29 4.7.6.2
+TRCheatWin (x64) : Wed Dec 16 09:29 4.7.6.2

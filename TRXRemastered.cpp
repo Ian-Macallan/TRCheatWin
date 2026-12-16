@@ -193,7 +193,7 @@ CTRXRemastered::CTRXRemastered() : CTRXPropertyPage123(CTRXRemastered::IDD)
         pKey2 = PROFILE_TRX11_LOCATION;
     }
 #endif
-    LoadLocation ( LocationPathname, pKey1, pKey2 );
+    LoadLocation ( LocationPathname, pKey1, pKey2, false );
 
     //
     m_bRoomCreated  = false;
@@ -227,7 +227,7 @@ CTRXRemastered::~CTRXRemastered()
         pKey2 = PROFILE_TRX11_LOCATION;
     }
 #endif
-    SaveLocation ( LocationPathname, pKey1, pKey2 );
+    SaveLocation ( LocationPathname, pKey1, pKey2, false );
 }
 
 //
@@ -584,7 +584,7 @@ void CTRXRemastered::OnBnClickedLoad()
          *  Write Profile String.
          */
         //
-        BOOL bAdded = AddLocation ( LocationPathname, szFilename, 1 );
+        BOOL bAdded = AddLocation ( LocationPathname, szFilename, 1, NULL );
         bAdded      = AddComboString ( &m_Combo, szFilename );
     }
 
@@ -4088,7 +4088,7 @@ void CTRXRemastered::OnBnClickedFour()
 
         DisplayOne ( m_Line );
 #else
-        SetBlockObjectOnDisplay ( tombraider, block, 4 );
+        SetBlockObjectOnDisplay ( tombraider, block, 255 );
 #endif
     }
 }
@@ -5575,7 +5575,7 @@ void CTRXRemastered::DoDropFiles(const char *pFilename)
     DisplayList ( pFilename );
 
     //
-    BOOL bAdded = AddLocation ( LocationPathname, pFilename, 1 );
+    BOOL bAdded = AddLocation ( LocationPathname, pFilename, 1, NULL );
     bAdded      = AddComboString ( &m_Combo, pFilename );
 }
 
